@@ -1,0 +1,1614 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nur Azizah | Portofolio Data Analyst</title>
+  <meta name="description" content="Portofolio pribadi Nur Azizah, mahasiswa tingkat akhir Program Studi Matematika Universitas Negeri Surabaya (UNESA) yang berfokus pada Data Analytics, Machine Learning, dan Operational Reporting." />
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            navy: '#0F2942',
+            corporate: '#1E56A0',
+            gold: '#FBBF24',
+            goldDark: '#F59E0B',
+            surface: '#F8FAFC',
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: #0F2942;
+      background-color: #FFFFFF;
+    }
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+    .bg-dot-pattern {
+      background-image: radial-gradient(rgba(30, 86, 160, 0.1) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .tab-btn-active {
+      background-color: #0F2942 !important;
+      color: #FFFFFF !important;
+      border-color: #0F2942 !important;
+    }
+    .filter-btn-active {
+      background-color: #1E56A0 !important;
+      color: #FFFFFF !important;
+      border-color: #1E56A0 !important;
+    }
+    /* Custom aspect ratios & smooth image handling */
+    .img-frame {
+      position: relative;
+      overflow: hidden;
+      background-color: #F1F5F9;
+    }
+    .img-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+    .group:hover .img-frame img {
+      transform: scale(1.04);
+    }
+    .custom-scroll::-webkit-scrollbar { width: 6px; }
+    .custom-scroll::-webkit-scrollbar-track { background: transparent; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: rgba(15, 41, 66, 0.25); border-radius: 999px; }
+  
+    /* Dark Mode Overrides */
+    html.dark body {
+      background-color: #071322;
+      color: #F1F5F9;
+    }
+    html.dark .bg-dot-pattern {
+      background-image: radial-gradient(rgba(251, 191, 36, 0.14) 1px, transparent 1px);
+    }
+    html.dark .tab-btn-active {
+      background-color: #FBBF24 !important;
+      color: #0F2942 !important;
+      border-color: #FBBF24 !important;
+    }
+    html.dark .filter-btn-active {
+      background-color: #FBBF24 !important;
+      color: #0F2942 !important;
+      border-color: #FBBF24 !important;
+    }
+    html.dark .img-frame {
+      background-color: #0F2942;
+    }
+    html.dark .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(251, 191, 36, 0.35);
+    }
+    /* Tambahan aturan Dark Mode agar seluruh elemen otomatis menyesuaikan tanpa mengubah struktur kode asli */
+    html.dark header {
+      background-color: rgba(7, 19, 34, 0.9) !important;
+      border-color: #1e293b !important;
+    }
+    html.dark #mobile-menu {
+      background-color: #0D1E33 !important;
+      border-color: #1e293b !important;
+    }
+    html.dark section.bg-surface {
+      background-color: #0B192C !important;
+      border-color: #1e293b !important;
+    }
+    html.dark section.bg-white {
+      background-color: #071322 !important;
+      border-color: #1e293b !important;
+    }
+    html.dark .exp-card,
+    html.dark .proj-card,
+    html.dark #skills .bg-white,
+    html.dark #project-modal > div,
+    html.dark #project-modal .sticky,
+    html.dark #lightbox-modal > div,
+    html.dark #lightbox-modal .bg-white {
+      background-color: #0D1E33 !important;
+      border-color: #1e293b !important;
+    }
+    html.dark #about .bg-surface,
+    html.dark #achievements .bg-surface,
+    html.dark #experience .bg-surface,
+    html.dark #skills .bg-surface,
+    html.dark #project-modal .bg-surface,
+    html.dark #pm-img-wrap,
+    html.dark #lb-stage {
+      background-color: #0D1E33 !important;
+      border-color: #1e293b !important;
+    }
+    html.dark .exp-tab-btn:not(.tab-btn-active),
+    html.dark .proj-filter-btn:not(.filter-btn-active) {
+      background-color: #0D1E33 !important;
+      border-color: #334155 !important;
+      color: #cbd5e1 !important;
+    }
+    html.dark .text-navy {
+      color: #F8FAFC !important;
+    }
+    html.dark .bg-gold.text-navy,
+    html.dark .bg-gold .text-navy,
+    html.dark .tab-btn-active,
+    html.dark .filter-btn-active {
+      color: #0F2942 !important;
+    }
+    html.dark .text-slate-600 {
+      color: #CBD5E1 !important;
+    }
+    html.dark .text-slate-500 {
+      color: #94A3B8 !important;
+    }
+    html.dark .text-corporate {
+      color: #60A5FA !important;
+    }
+    html.dark .border-slate-200,
+    html.dark .border-slate-100 {
+      border-color: #1E293B !important;
+    }
+    html.dark .bg-blue-50 {
+      background-color: rgba(30, 86, 160, 0.28) !important;
+      border-color: rgba(59, 130, 246, 0.4) !important;
+    }
+    html.dark .bg-amber-50 {
+      background-color: rgba(251, 191, 36, 0.16) !important;
+    }
+    html.dark .bg-emerald-50 {
+      background-color: rgba(16, 185, 129, 0.18) !important;
+    }
+    html.dark .text-emerald-700 {
+      color: #6EE7B7 !important;
+    }
+    html.dark .bg-slate-100 {
+      background-color: #1E293B !important;
+    }
+    html.dark #home a[href="#contact"] {
+      background-color: #0D1E33 !important;
+      color: #F8FAFC !important;
+    }
+    html.dark #home .rounded-2xl.p-2.bg-white {
+      background-color: #0D1E33 !important;
+      border-color: #334155 !important;
+    }
+    html.dark nav a:hover,
+    html.dark #mobile-menu a.mobile-link:hover {
+      background-color: rgba(30, 41, 59, 0.7) !important;
+      color: #FBBF24 !important;
+    }
+    html.dark .placeholder-box {
+      background-color: #0B192C !important;
+      border-color: #334155 !important;
+    }
+  </style>
+  <script>
+    // Inisialisasi tema gelap/terang sebelum render agar tidak berkedip
+    (function() {
+      try {
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body class="bg-white dark:bg-[#071322] text-navy dark:text-slate-100 antialiased transition-colors duration-300 selection:bg-gold/30 selection:text-navy dark:selection:text-gold">
+
+  <!-- =========================================================================
+       A. NAVIGASI (STICKY NAVBAR)
+  ========================================================================== -->
+  <header class="fixed top-0 inset-x-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#home" class="font-display font-extrabold text-xl tracking-tight text-navy">
+        NUR AZIZAH<span class="text-gold">.</span>
+      </a>
+
+      <!-- Desktop Menu -->
+      <nav class="hidden lg:flex items-center gap-1" aria-label="Navigasi Utama">
+        <a href="#about" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-corporate hover:bg-slate-50 transition-colors">Tentang Saya</a>
+        <a href="#experience" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-corporate hover:bg-slate-50 transition-colors">Pengalaman</a>
+        <a href="#projects" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-corporate hover:bg-slate-50 transition-colors">Proyek</a>
+        <a href="#skills" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-corporate hover:bg-slate-50 transition-colors">Keahlian</a>
+        <a href="#achievements" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-corporate hover:bg-slate-50 transition-colors">Prestasi &amp; Sertifikat</a>
+        <a href="#contact" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-corporate hover:bg-slate-50 transition-colors">Kontak</a>
+      </nav>
+
+      <!-- Theme Toggle, CTA & Mobile Toggle -->
+      <div class="flex items-center gap-2.5">
+        <button id="theme-toggle" type="button" class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-surface dark:bg-[#0D1E33] text-navy dark:text-gold hover:border-corporate dark:hover:border-gold transition-all text-xs font-semibold" aria-label="Ganti Mode Gelap atau Terang" title="Ganti Mode Gelap / Terang">
+          <i data-lucide="moon" class="w-4 h-4 block dark:hidden text-corporate"></i>
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-gold"></i>
+          <span class="hidden md:inline dark:hidden">Mode Gelap</span>
+          <span class="hidden dark:md:inline">Mode Terang</span>
+        </button>
+
+        <a href="#contact" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-gold hover:bg-goldDark text-navy font-semibold text-sm shadow-sm transition-all">
+          <span>Hubungi Saya</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+        <button id="mobile-menu-btn" type="button" class="lg:hidden p-2 rounded-lg text-navy dark:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Buka Menu">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-slate-200 shadow-lg px-4 pt-2 pb-5 space-y-1">
+      <a href="#about" class="mobile-link block px-3.5 py-2.5 rounded-lg text-sm font-medium text-navy hover:bg-slate-50">Tentang Saya</a>
+      <a href="#experience" class="mobile-link block px-3.5 py-2.5 rounded-lg text-sm font-medium text-navy hover:bg-slate-50">Pengalaman</a>
+      <a href="#projects" class="mobile-link block px-3.5 py-2.5 rounded-lg text-sm font-medium text-navy hover:bg-slate-50">Proyek</a>
+      <a href="#skills" class="mobile-link block px-3.5 py-2.5 rounded-lg text-sm font-medium text-navy hover:bg-slate-50">Keahlian</a>
+      <a href="#achievements" class="mobile-link block px-3.5 py-2.5 rounded-lg text-sm font-medium text-navy hover:bg-slate-50">Sertifikat</a>
+      <a href="#contact" class="mobile-link block px-3.5 py-2.5 rounded-lg text-sm font-medium text-navy hover:bg-slate-50">Kontak</a>
+      <div class="pt-2">
+        <a href="#contact" class="mobile-link flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded-lg bg-gold hover:bg-goldDark text-navy font-semibold text-sm">
+          Hubungi Saya
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       B. HERO SECTION
+  ========================================================================== -->
+  <section id="home" class="relative pt-28 pb-20 lg:pt-36 lg:pb-28 bg-surface bg-dot-pattern overflow-hidden border-b border-slate-200/80">
+    <!-- Subtle Geometric Decor -->
+    <div class="absolute -top-24 -right-24 w-96 h-96 bg-corporate/5 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-24 -left-24 w-80 h-80 bg-gold/10 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <!-- Left Column: Intro Text -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-blue-50 border border-blue-200/80 text-navy text-xs sm:text-sm font-semibold">
+            <span class="w-2.5 h-2.5 rounded-full bg-gold ring-4 ring-gold/25"></span>
+            <span>Mahasiswa Matematika UNESA | Data Analyst Enthusiast</span>
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-[3.5rem] font-display font-extrabold text-navy tracking-tight leading-[1.12]">
+            Halo, Saya <span class="text-corporate relative inline-block">Nur Azizah<span class="absolute left-0 -bottom-1 w-full h-1.5 bg-gold rounded-full"></span></span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
+            Mengubah data mentah menjadi wawasan strategis dan solusi operasional melalui pendekatan matematis, analisis statistik, dan Machine Learning.
+          </p>
+
+          <!-- CTA Buttons -->
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="#projects" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-corporate hover:bg-navy text-white font-semibold text-sm shadow-md shadow-corporate/20 transition-all">
+              <span>Lihat Portofolio Proyek</span>
+              <i data-lucide="folder-kanban" class="w-4 h-4"></i>
+            </a>
+            <a href="#contact" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white hover:bg-gold/10 text-navy border-2 border-gold hover:border-corporate font-semibold text-sm transition-all">
+              <i data-lucide="download" class="w-4 h-4 text-corporate"></i>
+              <span>Unduh CV / Kontak</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Column: Profile Photo with Geometric Frame -->
+        <div class="lg:col-span-5 flex justify-center lg:justify-end">
+          <div class="relative w-full max-w-[320px] sm:max-w-[350px]">
+            <!-- Geometric Accents (Blue & Yellow) -->
+            <div class="absolute -top-4 -left-4 w-24 h-24 rounded-2xl bg-gold/90 -z-0"></div>
+            <div class="absolute -bottom-4 -right-4 w-32 h-32 rounded-2xl bg-corporate -z-0"></div>
+            <div class="absolute top-6 -right-3 w-6 h-6 rounded-full border-4 border-gold bg-white z-20"></div>
+
+            <!-- Main Photo Frame -->
+            <div class="relative z-10 rounded-2xl p-2 bg-white border border-slate-200 shadow-xl">
+              <div class="img-frame aspect-[3/4] rounded-xl cursor-pointer group" onclick="openLightboxFromEl(this)" data-title="Nur Azizah — Profil Utama" data-category="Profil" data-desc="Mahasiswa Tingkat Akhir Program Studi Matematika Universitas Negeri Surabaya (UNESA).">
+                <!-- GANTI DENGAN FOTO PROFIL UTAMA ([FOTO_PROFIL_UTAMA]: jas almamater UNESA atau rompi safety K3 Pelindo) -->
+                <img
+                  src="assets/profil.jpg"
+                  alt="Foto Profil Nur Azizah"
+                  class="w-full h-full object-cover object-top"
+                  onerror="handleImgError(this, '[FOTO_PROFIL_UTAMA]', 'Foto formal almamater UNESA / Rompi K3 Pelindo')"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       C. TENTANG SAYA (ABOUT ME)
+  ========================================================================== -->
+  <section id="about" class="py-20 lg:py-24 bg-white border-b border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-10">
+        <span class="text-xs font-bold uppercase tracking-widest text-corporate">Profil Singkat</span>
+        <h2 class="mt-2 text-3xl sm:text-4xl font-display font-extrabold text-navy tracking-tight">
+          Tentang Saya
+        </h2>
+        <div class="mt-3 w-16 h-1.5 bg-gold rounded-full"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-7 space-y-4 text-slate-600 leading-relaxed text-base">
+          <p>
+            Mahasiswa tingkat akhir<strong class="text-navy">Program Studi Matematika Universitas Negeri Surabaya</strong> dengan fokus pada analisis data, pelaporan operasional, dan tata kelola administrasi berbasis data.
+          </p>
+          <p>
+            Berpengalaman dalam mengolah data terstruktur menggunakan <strong class="text-navy">Microsoft Excel</strong> (<em>data cleaning</em>, Pivot Table, dashboard), serta mengelola dan memperbarui dashboard pada <strong class="text-navy">Looker Studio</strong> dan <strong class="text-navy">Power BI</strong>.
+          </p>
+          <p>
+            Keterlibatan aktif dalam organisasi, kegiatan volunteer, wirausaha, dan peran sebagai tentor privat membekali kemampuan komunikasi, kolaborasi, serta adaptasi tinggi untuk memberikan kontribusi nyata bagi perusahaan.
+          </p>
+        </div>
+
+        <!-- 4 Highlight Stat Cards -->
+        <div class="lg:col-span-5 grid grid-cols-2 gap-4">
+          <div class="p-5 rounded-2xl bg-surface border border-slate-200 hover:border-corporate transition-colors">
+            <div class="w-10 h-10 rounded-xl bg-corporate/10 text-corporate flex items-center justify-center mb-3">
+              <i data-lucide="briefcase" class="w-5 h-5"></i>
+            </div>
+            <div class="text-3xl font-display font-extrabold text-navy">3<span class="text-gold">+</span></div>
+            <p class="mt-1 text-xs font-medium text-slate-600 leading-snug">Pengalaman Magang &amp; Studi Independen</p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-surface border border-slate-200 hover:border-corporate transition-colors">
+            <div class="w-10 h-10 rounded-xl bg-gold/20 text-navy flex items-center justify-center mb-3">
+              <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+            </div>
+            <div class="text-3xl font-display font-extrabold text-navy">6<span class="text-corporate">+</span></div>
+            <p class="mt-1 text-xs font-medium text-slate-600 leading-snug">Proyek Analisis Data, ML &amp; Komputasi</p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-surface border border-slate-200 hover:border-corporate transition-colors">
+            <div class="w-10 h-10 rounded-xl bg-gold/20 text-navy flex items-center justify-center mb-3">
+              <i data-lucide="award" class="w-5 h-5"></i>
+            </div>
+            <div class="text-3xl font-display font-extrabold text-navy">10<span class="text-corporate">+</span></div>
+            <p class="mt-1 text-xs font-medium text-slate-600 leading-snug">Sertifikasi Kompetensi &amp; Pelatihan</p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-surface border border-slate-200 hover:border-corporate transition-colors">
+            <div class="w-10 h-10 rounded-xl bg-corporate/10 text-corporate flex items-center justify-center mb-3">
+              <i data-lucide="users" class="w-5 h-5"></i>
+            </div>
+            <div class="text-3xl font-display font-extrabold text-navy">7<span class="text-gold">+</span></div>
+            <p class="mt-1 text-xs font-medium text-slate-600 leading-snug">Kegiatan Volunteer &amp; Organisasi</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       D. PENGALAMAN KERJA, MAGANG & ORGANISASI (TIMELINE + TAB FILTER)
+  ========================================================================== -->
+  <section id="experience" class="py-20 lg:py-24 bg-surface border-b border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-corporate">Rekam Jejak &amp; Dokumentasi</span>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-display font-extrabold text-navy tracking-tight">
+            Pengalaman Kerja, Magang &amp; Organisasi
+          </h2>
+          <div class="mt-3 w-16 h-1.5 bg-gold rounded-full"></div>
+        </div>
+
+        <!-- Tab Filters -->
+        <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter Pengalaman">
+          <button type="button" data-exp-filter="all" class="exp-tab-btn tab-btn-active px-4 py-2 rounded-lg text-xs font-semibold border border-slate-200 bg-white text-slate-600 hover:border-navy transition-all">Semua</button>
+          <button type="button" data-exp-filter="magang" class="exp-tab-btn px-4 py-2 rounded-lg text-xs font-semibold border border-slate-200 bg-white text-slate-600 hover:border-navy transition-all">Magang &amp; Studi Independen</button>
+          <button type="button" data-exp-filter="organisasi" class="exp-tab-btn px-4 py-2 rounded-lg text-xs font-semibold border border-slate-200 bg-white text-slate-600 hover:border-navy transition-all">Organisasi &amp; Mengajar</button>
+          <button type="button" data-exp-filter="volunteer" class="exp-tab-btn px-4 py-2 rounded-lg text-xs font-semibold border border-slate-200 bg-white text-slate-600 hover:border-navy transition-all">Volunteer</button>
+        </div>
+      </div>
+
+      <!-- Timeline Cards -->
+      <div class="space-y-6" id="experience-list">
+
+        <!-- 1. Magang Komersial PT TPS -->
+        <article class="exp-card bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs hover:border-corporate/50 transition-all" data-exp-cat="magang">
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 pb-4 border-b border-slate-100">
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-md bg-blue-50 text-corporate text-[11px] font-bold uppercase tracking-wider mb-1.5">Magang</span>
+              <h3 class="text-xl font-display font-bold text-navy">Magang — Komersial dan Sistem Manajemen</h3>
+              <p class="text-sm font-semibold text-corporate mt-0.5">PT Terminal Petikemas Surabaya (Pelindo)</p>
+            </div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface border border-slate-200 text-xs font-semibold text-navy shrink-0">
+              <i data-lucide="calendar" class="w-3.5 h-3.5 text-goldDark"></i>
+              Juni 2026 – Juli 2026
+            </span>
+          </div>
+          <div class="mt-5 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <ul class="lg:col-span-7 space-y-2.5 text-sm text-slate-600">
+              <li class="flex items-start gap-2.5"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-goldDark shrink-0"></span><span>Mengolah dan menganalisis data kinerja komersial, hubungan pelanggan, dan tren arus petikemas untuk evaluasi bisnis bulanan.</span></li>
+              <li class="flex items-start gap-2.5"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-goldDark shrink-0"></span><span>Memperbarui dan mengelola dashboard kinerja berkala (<em>Monthly Report Commercial</em>, <em>Monthly Report Longstay</em>, <em>Operational Performance</em>).</span></li>
+              <li class="flex items-start gap-2.5"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-goldDark shrink-0"></span><span>Mendukung administrasi sistem manajemen, dokumentasi kebijakan terminal, dan persiapan data <em>Management Review</em>.</span></li>
+            </ul>
+            <div class="lg:col-span-5">
+              <div class="group rounded-xl overflow-hidden border border-slate-200 cursor-pointer" onclick="openLightboxFromEl(this)" data-title="Magang Komersial & Sistem Manajemen — PT TPS" data-category="Magang Pelindo" data-desc="Dokumentasi lapangan mengenakan rompi K3 kuning dan helm proyek di area terminal petikemas PT TPS.">
+                <div class="img-frame aspect-[16/10]">
+                  <!-- GANTI DENGAN FOTO MAGANG PELINDO KOMERSIAL ([FOTO_MAGANG_TPS_1]: halaman 2 & 3 PDF) -->
+                  <img
+                    src="assets/doc-tps-komersial.jpg"
+                    alt="Dokumentasi Magang PT Terminal Petikemas Surabaya Komersial"
+                    class="w-full h-full object-cover object-center"
+                    onerror="handleImgError(this, '[FOTO_MAGANG_TPS_1]', 'Foto rompi K3 kuning & helm proyek di area terminal PT TPS')"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. Magang Operasi Terminal PT TPS -->
+        <article class="exp-card bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs hover:border-corporate/50 transition-all" data-exp-cat="magang">
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 pb-4 border-b border-slate-100">
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-md bg-blue-50 text-corporate text-[11px] font-bold uppercase tracking-wider mb-1.5">Magang</span>
+              <h3 class="text-xl font-display font-bold text-navy">Magang — Operasi Terminal</h3>
+              <p class="text-sm font-semibold text-corporate mt-0.5">PT Terminal Petikemas Surabaya (Pelindo)</p>
+            </div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface border border-slate-200 text-xs font-semibold text-navy shrink-0">
+              <i data-lucide="calendar" class="w-3.5 h-3.5 text-goldDark"></i>
+              Januari 2026 – Mei 2026
+            </span>
+          </div>
+          <div class="mt-5 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <ul class="lg:col-span-7 space-y-2.5 text-sm text-slate-600">
+              <li class="flex items-start gap-2.5"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-goldDark shrink-0"></span><span>Mengolah dan menganalisis ketidakkonsistenan data absensi (<em>check-in/check-out</em>) Tenaga Kerja Bongkar Muat (TKBM) untuk evaluasi kerja.</span></li>
+              <li class="flex items-start gap-2.5"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-goldDark shrink-0"></span><span>Mengelola dan memperbarui dashboard operasi terminal (indikator <em>EA Reason</em>, produksi gate, kecepatan layanan).</span></li>
+              <li class="flex items-start gap-2.5"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-goldDark shrink-0"></span><span>Menyusun laporan operasional berkala dan koordinasi data antar unit operasi terminal.</span></li>
+            </ul>
+            <div class="lg:col-span-5">
+              <div class="group rounded-xl overflow-hidden border border-slate-200 cursor-pointer" onclick="openLightboxFromEl(this)" data-title="Dashboard Kinerja Vendor Koperasi & Operasi Terminal" data-category="Magang Pelindo" data-desc="Screenshot Dashboard Kinerja Vendor Koperasi / Jam Kerja TKBM dan kegiatan operasional di PT TPS.">
+                <div class="img-frame aspect-[16/10]">
+                  <!-- GANTI DENGAN FOTO DASHBOARD OPERASI TERMINAL ([FOTO_MAGANG_TPS_2]: halaman 4 & 10 PDF) -->
+                  <img
+                    src="assets/doc-tps-operasi.jpg"
+                    alt="Dokumentasi Magang PT TPS Operasi Terminal"
+                    class="w-full h-full object-cover object-center"
+                    onerror="handleImgError(this, '[FOTO_MAGANG_TPS_2]', 'Dashboard Kinerja Vendor Koperasi / Jam Kerja TKBM PT TPS')"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. Studi Independen Dicoding -->
+        <article class="exp-card bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs hover:border-corporate/50 transition-all" data-exp-cat="magang">
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 pb-4 border-b border-slate-100">
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-md bg-amber-50 text-goldDark text-[11px] font-bold uppercase tracking-wider mb-1.5">Studi Independen</span>
+              <h3 class="text-xl font-display font-bold text-navy">Studi Independen — Machine Learning</h3>
+              <p class="text-sm font-semibold text-corporate mt-0.5">Dicoding Indonesia (Program Asah led by Dicoding x Accenture)</p>
+            </div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface border border-slate-200 text-xs font-semibold text-navy shrink-0">
+              <i data-lucide="calendar" class="w-3.5 h-3.5 text-goldDark"></i>
+              Agustus 2025 – Desember 2025
+            </span>
+          </div>
+          <div class="mt-5 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <ul class="lg:col-span-7 space-y-2.5 text-sm text-slate-600">
+              <li class="flex items-start gap-2.5"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-goldDark shrink-0"></span><span>Mempelajari metode Machine Learning secara komprehensif (<em>supervised</em> &amp; <em>unsupervised learning</em>, <em>data preprocessing</em>, evaluasi model).</span></li>
+              <li class="flex items-start gap-2.5"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-goldDark shrink-0"></span><span>Melakukan analisis hasil model dan menyusun insight berbasis data untuk pengambilan keputusan.</span></li>
+              <li class="flex items-start gap-2.5"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-goldDark shrink-0"></span><span>Menguasai pemrograman Python, dasar AI, hingga fundamental deep learning.</span></li>
+            </ul>
+            <div class="lg:col-span-5">
+              <div class="group rounded-xl overflow-hidden border border-slate-200 cursor-pointer" onclick="openLightboxFromEl(this)" data-title="Sesi Kelas Online Dicoding x Accenture" data-category="Studi Independen" data-desc="Dokumentasi kelas online Object-Oriented Programming & Growth Mindset bersama mentor Dicoding.">
+                <div class="img-frame aspect-[16/10]">
+                  <!-- GANTI DENGAN FOTO KELAS DICODING ([FOTO_DICODING_CLASS]: halaman 5 PDF) -->
+                  <img
+                    src="assets/doc-dicoding.jpg"
+                    alt="Dokumentasi Kelas Online Dicoding Machine Learning"
+                    class="w-full h-full object-cover object-center"
+                    onerror="handleImgError(this, '[FOTO_DICODING_CLASS]', 'Screenshot sesi kelas online OOP & Growth Mindset Dicoding')"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. Magang Dishub Surabaya -->
+        <article class="exp-card bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs hover:border-corporate/50 transition-all" data-exp-cat="magang">
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 pb-4 border-b border-slate-100">
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-md bg-blue-50 text-corporate text-[11px] font-bold uppercase tracking-wider mb-1.5">Magang</span>
+              <h3 class="text-xl font-display font-bold text-navy">Magang — Bidang Angkutan</h3>
+              <p class="text-sm font-semibold text-corporate mt-0.5">Dinas Perhubungan Kota Surabaya</p>
+            </div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface border border-slate-200 text-xs font-semibold text-navy shrink-0">
+              <i data-lucide="calendar" class="w-3.5 h-3.5 text-goldDark"></i>
+              Juli 2025 – September 2025
+            </span>
+          </div>
+          <div class="mt-5 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <ul class="lg:col-span-7 space-y-2.5 text-sm text-slate-600">
+              <li class="flex items-start gap-2.5"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-goldDark shrink-0"></span><span>Mengelola pengarsipan dan administrasi berkas di Bagian Angkutan.</span></li>
+              <li class="flex items-start gap-2.5"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-goldDark shrink-0"></span><span>Melakukan penginputan dan verifikasi keakuratan data administrasi angkutan serta mendukung kegiatan operasional lapangan.</span></li>
+            </ul>
+            <div class="lg:col-span-5">
+              <div class="group rounded-xl overflow-hidden border border-slate-200 cursor-pointer" onclick="openLightboxFromEl(this)" data-title="Magang Bidang Angkutan — Dishub Kota Surabaya" data-category="Magang" data-desc="Dokumentasi kegiatan lapangan dan administrasi di Dinas Perhubungan Kota Surabaya.">
+                <div class="img-frame aspect-[16/10]">
+                  <!-- GANTI DENGAN FOTO MAGANG DISHUB ([FOTO_DISHUB]: halaman 6 PDF) -->
+                  <img
+                    src="assets/doc-dishub.jpg"
+                    alt="Dokumentasi Magang Dinas Perhubungan Kota Surabaya"
+                    class="w-full h-full object-cover object-center"
+                    onerror="handleImgError(this, '[FOTO_DISHUB]', 'Foto dokumentasi lapangan di Dinas Perhubungan Kota Surabaya')"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5. Organisasi HIMAPSTIKA UNESA -->
+        <article class="exp-card bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs hover:border-corporate/50 transition-all" data-exp-cat="organisasi">
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 pb-4 border-b border-slate-100">
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-md bg-emerald-50 text-emerald-700 text-[11px] font-bold uppercase tracking-wider mb-1.5">Organisasi</span>
+              <h3 class="text-xl font-display font-bold text-navy">Staff Divisi Advokasi dan Hak Asasi Manusia</h3>
+              <p class="text-sm font-semibold text-corporate mt-0.5">Himpunan Mahasiswa Program Studi Matematika (HIMAPSTIKA UNESA)</p>
+            </div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface border border-slate-200 text-xs font-semibold text-navy shrink-0">
+              <i data-lucide="calendar" class="w-3.5 h-3.5 text-goldDark"></i>
+              Maret 2023 – Februari 2025
+            </span>
+          </div>
+          <div class="mt-5 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <p class="lg:col-span-7 text-sm text-slate-600 leading-relaxed">
+              Menampung dan menyalurkan aspirasi mahasiswa terkait akademik/fasilitas, menyebarluaskan informasi keringanan UKT &amp; beasiswa, serta memfasilitasi komunikasi antara mahasiswa dan pimpinan program studi.
+            </p>
+            <div class="lg:col-span-5">
+              <div class="group rounded-xl overflow-hidden border border-slate-200 cursor-pointer" onclick="openLightboxFromEl(this)" data-title="HIMAPSTIKA UNESA — Advokasi & HAM" data-category="Organisasi" data-desc="Kegiatan Rapat Evaluasi dan Podcast Kombinatorika HIMAPSTIKA UNESA.">
+                <div class="img-frame aspect-[16/10]">
+                  <!-- GANTI DENGAN FOTO ORGANISASI HIMAPSTIKA ([FOTO_HIMAPSTIKA]: halaman 7 PDF) -->
+                  <img
+                    src="assets/doc-himapstika.jpg"
+                    alt="Dokumentasi HIMAPSTIKA UNESA"
+                    class="w-full h-full object-cover object-center"
+                    onerror="handleImgError(this, '[FOTO_HIMAPSTIKA]', 'Foto kegiatan Rapat Evaluasi & Podcast Kombinatorika')"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6. Tentor Matematika -->
+        <article class="exp-card bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs hover:border-corporate/50 transition-all" data-exp-cat="organisasi">
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 pb-4 border-b border-slate-100">
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-md bg-emerald-50 text-emerald-700 text-[11px] font-bold uppercase tracking-wider mb-1.5">Mengajar</span>
+              <h3 class="text-xl font-display font-bold text-navy">Tentor Matematika</h3>
+              <p class="text-sm font-semibold text-corporate mt-0.5">Sidoarjo English Dorm House</p>
+            </div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface border border-slate-200 text-xs font-semibold text-navy shrink-0">
+              <i data-lucide="calendar" class="w-3.5 h-3.5 text-goldDark"></i>
+              April 2024 – Sekarang
+            </span>
+          </div>
+          <div class="mt-5 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <p class="lg:col-span-7 text-sm text-slate-600 leading-relaxed">
+              Menjelaskan konsep matematika secara interaktif, membimbing latihan soal dan persiapan ujian, serta mengevaluasi hasil belajar siswa secara berkala.
+            </p>
+            <div class="lg:col-span-5">
+              <div class="group rounded-xl overflow-hidden border border-slate-200 cursor-pointer" onclick="openLightboxFromEl(this)" data-title="Tentor Matematika — Sidoarjo English Dorm House" data-category="Mengajar" data-desc="Dokumentasi kegiatan mengajar privat matematika di Sidoarjo English Dorm House.">
+                <div class="img-frame aspect-[16/10]">
+                  <!-- GANTI DENGAN FOTO MENGAJAR TENTOR ([FOTO_TENTOR]: halaman 8 PDF) -->
+                  <img
+                    src="assets/doc-tentor.jpg"
+                    alt="Dokumentasi Mengajar Sidoarjo English Dorm House"
+                    class="w-full h-full object-cover object-center"
+                    onerror="handleImgError(this, '[FOTO_TENTOR]', 'Foto kegiatan mengajar privat matematika')"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 7. Pengalaman Volunteer -->
+        <article class="exp-card bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs hover:border-corporate/50 transition-all" data-exp-cat="volunteer">
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 pb-4 border-b border-slate-100">
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-md bg-amber-50 text-goldDark text-[11px] font-bold uppercase tracking-wider mb-1.5">Volunteer</span>
+              <h3 class="text-xl font-display font-bold text-navy">Pengalaman Volunteer &amp; Pengabdian Masyarakat</h3>
+              <p class="text-sm font-semibold text-corporate mt-0.5">7 Program Sosial, Pendidikan &amp; Kepanitiaan</p>
+            </div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface border border-slate-200 text-xs font-semibold text-navy shrink-0">
+              <i data-lucide="calendar" class="w-3.5 h-3.5 text-goldDark"></i>
+              2023 – 2025
+            </span>
+          </div>
+          <div class="mt-5 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <ul class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm text-slate-600">
+              <li class="flex items-start gap-2"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-corporate shrink-0"></span><span>Generasi Abdi Surabaya Mengajar (2025)</span></li>
+              <li class="flex items-start gap-2"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-corporate shrink-0"></span><span>Sidoarjo Youthconnect Peringatan Hari Jadi Sidoarjo</span></li>
+              <li class="flex items-start gap-2"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-corporate shrink-0"></span><span>Sie Publikasi &amp; Pengawas Lomba Rumah Perkalian HIMAPSTIKA UNESA (2024)</span></li>
+              <li class="flex items-start gap-2"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-corporate shrink-0"></span><span>Bakti Karya Mahasiswa UNESA (2024)</span></li>
+              <li class="flex items-start gap-2"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-corporate shrink-0"></span><span>Relawan KIP Kuliah Nasional (2024)</span></li>
+              <li class="flex items-start gap-2"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-corporate shrink-0"></span><span>Komunitas Mengajar Rakyat (2023)</span></li>
+              <li class="flex items-start gap-2"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-corporate shrink-0"></span><span>UKKI Mengajar UNESA (2023)</span></li>
+            </ul>
+            <div class="lg:col-span-5">
+              <div class="group rounded-xl overflow-hidden border border-slate-200 cursor-pointer" onclick="openLightboxFromEl(this)" data-title="Pengabdian Masyarakat & Volunteer" data-category="Volunteer" data-desc="Foto kegiatan pengabdian masyarakat dan mengajar di SDN Waleran Tuban.">
+                <div class="img-frame aspect-[16/10]">
+                  <!-- GANTI DENGAN FOTO VOLUNTEER ([FOTO_VOLUNTEER]: halaman 9 PDF) -->
+                  <img
+                    src="assets/doc-volunteer.jpg"
+                    alt="Dokumentasi Volunteer SDN Waleran Tuban"
+                    class="w-full h-full object-cover object-center"
+                    onerror="handleImgError(this, '[FOTO_VOLUNTEER]', 'Foto pengabdian masyarakat / mengajar di SDN Waleran Tuban')"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       E. PORTOFOLIO PROYEK (GRID CARDS + FILTER + MODAL DETAIL)
+  ========================================================================== -->
+  <section id="projects" class="py-20 lg:py-24 bg-white border-b border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-corporate">Karya Pilihan</span>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-display font-extrabold text-navy tracking-tight">
+            Portofolio Proyek
+          </h2>
+          <div class="mt-3 w-16 h-1.5 bg-gold rounded-full"></div>
+        </div>
+
+        <!-- Category Filters -->
+        <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter Kategori Proyek">
+          <button type="button" data-proj-filter="all" class="proj-filter-btn filter-btn-active px-4 py-2 rounded-lg text-xs font-semibold border border-slate-200 bg-white text-slate-600 hover:border-corporate transition-all">Semua (7)</button>
+          <button type="button" data-proj-filter="data" class="proj-filter-btn px-4 py-2 rounded-lg text-xs font-semibold border border-slate-200 bg-white text-slate-600 hover:border-corporate transition-all">Data Analytics</button>
+          <button type="button" data-proj-filter="ml" class="proj-filter-btn px-4 py-2 rounded-lg text-xs font-semibold border border-slate-200 bg-white text-slate-600 hover:border-corporate transition-all">Machine Learning</button>
+          <button type="button" data-proj-filter="komputasi" class="proj-filter-btn px-4 py-2 rounded-lg text-xs font-semibold border border-slate-200 bg-white text-slate-600 hover:border-corporate transition-all">Komputasi &amp; Pemrograman</button>
+        </div>
+      </div>
+
+      <!-- 7 Project Cards Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- Proyek 1 -->
+        <article class="proj-card group bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-xl hover:border-corporate/60 transition-all flex flex-col" data-proj-cat="data">
+          <div class="img-frame aspect-[16/10] border-b border-slate-100 cursor-pointer" onclick="openProjectModal(0)">
+            <!-- GANTI DENGAN FOTO GRAFIK PROYEK TPS ([PROYEK_TPS_CHART]: halaman 11 PDF) -->
+            <img
+              src="assets/proyek-tps-chart.jpg"
+              alt="Grafik Time Series Ekonomi Jatim dan Throughput PT TPS"
+              class="w-full h-full object-cover object-center"
+              onerror="handleImgError(this, '[PROYEK_TPS_CHART]', 'Grafik Time Series Export TEUs & Import vs GDP')"
+            />
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <span class="inline-block px-2.5 py-0.5 rounded-md bg-blue-50 text-corporate text-[11px] font-bold uppercase">Projek Magang</span>
+              <h3 class="text-base font-display font-bold text-navy leading-snug">Analisis Pertumbuhan Ekonomi Jawa Timur &amp; Throughput Petikemas Internasional (PT TPS)</h3>
+              <p class="text-xs text-slate-600 leading-relaxed line-clamp-3">Menganalisis tren pertumbuhan ekonomi Jatim dan kinerja throughput export-import petikemas PT TPS periode 2021–2025, pola tren, fluktuasi pandemi, dan time-lag dampak ekonomi.</p>
+            </div>
+            <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+              <span class="text-[11px] font-semibold text-slate-500">Excel • Time Series</span>
+              <button type="button" onclick="openProjectModal(0)" class="inline-flex items-center gap-1 text-xs font-bold text-corporate hover:text-navy">
+                <span>Detail</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Proyek 2 -->
+        <article class="proj-card group bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-xl hover:border-corporate/60 transition-all flex flex-col" data-proj-cat="ml">
+          <div class="img-frame aspect-[16/10] border-b border-slate-100 cursor-pointer" onclick="openProjectModal(1)">
+            <!-- GANTI DENGAN FOTO PROYEK RFM K-MEANS ([PROYEK_RFM_CHART]: halaman 12 PDF) -->
+            <img
+              src="assets/proyek-rfm.jpg"
+              alt="Visualisasi RFM dan K-Means Clustering"
+              class="w-full h-full object-cover object-center"
+              onerror="handleImgError(this, '[PROYEK_RFM_CHART]', 'Confusion Matrix RFM vs K-Means, Silhouette Score & Guide Book')"
+            />
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <span class="inline-block px-2.5 py-0.5 rounded-md bg-amber-50 text-goldDark text-[11px] font-bold uppercase">Studi Independen</span>
+              <h3 class="text-base font-display font-bold text-navy leading-snug">Segmentasi Pelanggan Ritel Berbasis RFM &amp; Algoritma K-Means Clustering</h3>
+              <p class="text-xs text-slate-600 leading-relaxed line-clamp-3">Segmentasi pelanggan global (4.338) dan lokal UK (3.920) dengan RFM dan K-Means menjadi 3 klaster (Loyalty, At Risk, Need Attention) untuk strategi marketing terpersonalisasi.</p>
+            </div>
+            <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+              <span class="text-[11px] font-semibold text-slate-500">Python • Scikit-Learn</span>
+              <button type="button" onclick="openProjectModal(1)" class="inline-flex items-center gap-1 text-xs font-bold text-corporate hover:text-navy">
+                <span>Detail</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Proyek 3 -->
+        <article class="proj-card group bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-xl hover:border-corporate/60 transition-all flex flex-col" data-proj-cat="ml">
+          <div class="img-frame aspect-[16/10] border-b border-slate-100 cursor-pointer" onclick="openProjectModal(2)">
+            <!-- GANTI DENGAN FOTO PROYEK SENTIMEN SHOPEE ([PROYEK_SHOPEE_CODE]: halaman 13 PDF) -->
+            <img
+              src="assets/proyek-shopee.jpg"
+              alt="Analisis Sentimen Shopee SVM"
+              class="w-full h-full object-cover object-center"
+              onerror="handleImgError(this, '[PROYEK_SHOPEE_CODE]', 'Kode Scraping_Data.ipynb & hasil submission Dicoding')"
+            />
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <span class="inline-block px-2.5 py-0.5 rounded-md bg-amber-50 text-goldDark text-[11px] font-bold uppercase">Studi Independen</span>
+              <h3 class="text-base font-display font-bold text-navy leading-snug">Analisis Sentimen Ulasan Aplikasi Shopee Menggunakan SVM</h3>
+              <p class="text-xs text-slate-600 leading-relaxed line-clamp-3">Scraping mandiri 5.000 ulasan aplikasi Shopee, ekstraksi fitur, pelabelan data, dan pelatihan model Support Vector Machine (SVM) hingga mencapai akurasi testing set 85%.</p>
+            </div>
+            <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+              <span class="text-[11px] font-semibold text-slate-500">Python • SVM • NLP</span>
+              <button type="button" onclick="openProjectModal(2)" class="inline-flex items-center gap-1 text-xs font-bold text-corporate hover:text-navy">
+                <span>Detail</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Proyek 4 -->
+        <article class="proj-card group bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-xl hover:border-corporate/60 transition-all flex flex-col" data-proj-cat="komputasi">
+          <div class="img-frame aspect-[16/10] border-b border-slate-100 cursor-pointer" onclick="openProjectModal(3)">
+            <!-- GANTI DENGAN FOTO PROYEK KASIR CAFE GEN Z ([PROYEK_KASIR_DOC]: halaman 14 PDF) -->
+            <img
+              src="assets/proyek-kasir.jpg"
+              alt="Sistem Kasir Cafe Gen Z"
+              class="w-full h-full object-cover object-center"
+              onerror="handleImgError(this, '[PROYEK_KASIR_DOC]', 'Kode autentikasi Python, output struk & foto kelompok')"
+            />
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <span class="inline-block px-2.5 py-0.5 rounded-md bg-slate-100 text-navy text-[11px] font-bold uppercase">Proyek Akademik</span>
+              <h3 class="text-base font-display font-bold text-navy leading-snug">Sistem Kasir Cafe Gen Z (Aplikasi Berbasis Terminal)</h3>
+              <p class="text-xs text-slate-600 leading-relaxed line-clamp-3">Aplikasi kasir Python dengan Linked List untuk keranjang dinamis, Linear Search, Selection Sort, serta penyimpanan arsip otomatis dalam format JSON dan struk .txt.</p>
+            </div>
+            <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+              <span class="text-[11px] font-semibold text-slate-500">Python • Struktur Data</span>
+              <button type="button" onclick="openProjectModal(3)" class="inline-flex items-center gap-1 text-xs font-bold text-corporate hover:text-navy">
+                <span>Detail</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Proyek 5 -->
+        <article class="proj-card group bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-xl hover:border-corporate/60 transition-all flex flex-col" data-proj-cat="komputasi">
+          <div class="img-frame aspect-[16/10] border-b border-slate-100 cursor-pointer" onclick="openProjectModal(4)">
+            <!-- GANTI DENGAN FOTO POSTER METODE NUMERIK ([PROYEK_NUMERIK_POSTER]: halaman 15 PDF) -->
+            <img
+              src="assets/proyek-tmp.jpg"
+              alt="Estimasi Luas TMP 10 November Metode Trapesium Komposit"
+              class="w-full h-full object-cover object-center"
+              onerror="handleImgError(this, '[PROYEK_NUMERIK_POSTER]', 'Poster infografis penelitian & foto presentasi kelompok')"
+            />
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <span class="inline-block px-2.5 py-0.5 rounded-md bg-slate-100 text-navy text-[11px] font-bold uppercase">Proyek Akademik</span>
+              <h3 class="text-base font-display font-bold text-navy leading-snug">Estimasi Luas Taman Makam Pahlawan 10 November (Metode Trapesium Komposit)</h3>
+              <p class="text-xs text-slate-600 leading-relaxed line-clamp-3">Menghitung estimasi luas wilayah tidak beraturan dari koordinat Google Earth dengan metode trapesium komposit dan analisis galat (2,4% – 6,16%) terhadap Bhumi ATR/BPN.</p>
+            </div>
+            <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+              <span class="text-[11px] font-semibold text-slate-500">Metode Numerik • BPN</span>
+              <button type="button" onclick="openProjectModal(4)" class="inline-flex items-center gap-1 text-xs font-bold text-corporate hover:text-navy">
+                <span>Detail</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Proyek 6 -->
+        <article class="proj-card group bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-xl hover:border-corporate/60 transition-all flex flex-col" data-proj-cat="ml">
+          <div class="img-frame aspect-[16/10] border-b border-slate-100 cursor-pointer" onclick="openProjectModal(5)">
+            <!-- GANTI DENGAN FOTO PROYEK KNN ([PROYEK_KNN_COLAB]: halaman 16 PDF) -->
+            <img
+              src="assets/proyek-knn.jpg"
+              alt="Klasifikasi Potensi Drop Out Mahasiswa KNN"
+              class="w-full h-full object-cover object-center"
+              onerror="handleImgError(this, '[PROYEK_KNN_COLAB]', 'Screenshot Google Colab & poster hasil penelitian KNN')"
+            />
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <span class="inline-block px-2.5 py-0.5 rounded-md bg-slate-100 text-navy text-[11px] font-bold uppercase">Proyek Akademik</span>
+              <h3 class="text-base font-display font-bold text-navy leading-snug">Penerapan K-Nearest Neighbors (KNN) dalam Menilai Potensi Drop Out Mahasiswa</h3>
+              <p class="text-xs text-slate-600 leading-relaxed line-clamp-3">Mengolah dataset UCI ML Repository (4.424 baris × 37 kolom) untuk memprediksi status kelulusan (Graduate, Dropout, Enrolled) dengan validasi silang K=1–40 &amp; Confusion Matrix.</p>
+            </div>
+            <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+              <span class="text-[11px] font-semibold text-slate-500">Python • Colab • KNN</span>
+              <button type="button" onclick="openProjectModal(5)" class="inline-flex items-center gap-1 text-xs font-bold text-corporate hover:text-navy">
+                <span>Detail</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Proyek 7 -->
+        <article class="proj-card group bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-xl hover:border-corporate/60 transition-all flex flex-col" data-proj-cat="komputasi">
+          <div class="img-frame aspect-[16/10] border-b border-slate-100 cursor-pointer" onclick="openProjectModal(6)">
+            <!-- GANTI DENGAN FOTO PROYEK GUI GAME ([PROYEK_GUI_GAME]: halaman 17 PDF) -->
+            <img
+              src="assets/proyek-gui.jpg"
+              alt="GUI Lomba Rumah Perkalian"
+              class="w-full h-full object-cover object-center"
+              onerror="handleImgError(this, '[PROYEK_GUI_GAME]', 'Tampilan permainan Lomba Rumah Perkalian & foto tim')"
+            />
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <span class="inline-block px-2.5 py-0.5 rounded-md bg-slate-100 text-navy text-[11px] font-bold uppercase">Proyek Akademik</span>
+              <h3 class="text-base font-display font-bold text-navy leading-snug">GUI Lomba Rumah Perkalian (Game Edukasi Interaktif)</h3>
+              <p class="text-xs text-slate-600 leading-relaxed line-clamp-3">Aplikasi antarmuka grafis permainan papan perkalian 2 pemain ramah anak dengan fitur timer otomatis, papan matriks angka, sistem skor otomatis, dan umpan balik langsung.</p>
+            </div>
+            <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+              <span class="text-[11px] font-semibold text-slate-500">Python • Tkinter/Pygame</span>
+              <button type="button" onclick="openProjectModal(6)" class="inline-flex items-center gap-1 text-xs font-bold text-corporate hover:text-navy">
+                <span>Detail</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       F. KEAHLIAN & TOOLS (SKILLS SECTION)
+  ========================================================================== -->
+  <section id="skills" class="py-20 lg:py-24 bg-surface border-b border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-12">
+        <span class="text-xs font-bold uppercase tracking-widest text-corporate">Kompetensi Teknis &amp; Non-Teknis</span>
+        <h2 class="mt-2 text-3xl sm:text-4xl font-display font-extrabold text-navy tracking-tight">
+          Keahlian &amp; Tools
+        </h2>
+        <div class="mt-3 w-16 h-1.5 bg-gold rounded-full"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Skill 1 -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs hover:border-corporate/60 transition-colors flex flex-col justify-between">
+          <div>
+            <div class="w-11 h-11 rounded-xl bg-navy text-gold flex items-center justify-center mb-4">
+              <i data-lucide="code-2" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-lg font-display font-bold text-navy">Pemrograman &amp; Analisis Data</h3>
+            <p class="mt-1.5 text-xs text-slate-500 leading-relaxed mb-5">Pengolahan data, pemodelan statistik, Machine Learning, dan visualisasi BI.</p>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-4 border-t border-slate-100">
+            <span class="px-2.5 py-1 rounded-lg bg-surface border border-slate-200 text-xs font-semibold text-navy">Python</span>
+            <span class="px-2.5 py-1 rounded-lg bg-surface border border-slate-200 text-xs font-semibold text-navy">Visual Studio Code</span>
+            <span class="px-2.5 py-1 rounded-lg bg-surface border border-slate-200 text-xs font-semibold text-navy">Google Colab</span>
+            <span class="px-2.5 py-1 rounded-lg bg-surface border border-slate-200 text-xs font-semibold text-navy">Power BI</span>
+            <span class="px-2.5 py-1 rounded-lg bg-surface border border-slate-200 text-xs font-semibold text-navy">Looker Studio</span>
+            <span class="px-2.5 py-1 rounded-lg bg-surface border border-slate-200 text-xs font-semibold text-navy">Overleaf (LaTeX)</span>
+          </div>
+        </div>
+
+        <!-- Skill 2 -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs hover:border-corporate/60 transition-colors flex flex-col justify-between">
+          <div>
+            <div class="w-11 h-11 rounded-xl bg-corporate text-white flex items-center justify-center mb-4">
+              <i data-lucide="table-2" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-lg font-display font-bold text-navy">Administrasi &amp; Pengolahan Data</h3>
+            <p class="mt-1.5 text-xs text-slate-500 leading-relaxed mb-5">Data cleaning, Pivot Table, dashboard operasional, dan pelaporan bisnis.</p>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-4 border-t border-slate-100">
+            <span class="px-2.5 py-1 rounded-lg bg-surface border border-slate-200 text-xs font-semibold text-navy">Microsoft Excel</span>
+            <span class="px-2.5 py-1 rounded-lg bg-surface border border-slate-200 text-xs font-semibold text-navy">Pivot Table &amp; Cleaning</span>
+            <span class="px-2.5 py-1 rounded-lg bg-surface border border-slate-200 text-xs font-semibold text-navy">Microsoft Word</span>
+            <span class="px-2.5 py-1 rounded-lg bg-surface border border-slate-200 text-xs font-semibold text-navy">Microsoft PowerPoint</span>
+            <span class="px-2.5 py-1 rounded-lg bg-surface border border-slate-200 text-xs font-semibold text-navy">Google Sheets</span>
+          </div>
+        </div>
+
+        <!-- Skill 3 -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs hover:border-corporate/60 transition-colors flex flex-col justify-between">
+          <div>
+            <div class="w-11 h-11 rounded-xl bg-gold text-navy flex items-center justify-center mb-4">
+              <i data-lucide="palette" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-lg font-display font-bold text-navy">Desain Grafis &amp; Editing</h3>
+            <p class="mt-1.5 text-xs text-slate-500 leading-relaxed mb-5">Infografis, poster edukasi, publikasi visual, serta penyuntingan foto dan video.</p>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-4 border-t border-slate-100">
+            <span class="px-2.5 py-1 rounded-lg bg-surface border border-slate-200 text-xs font-semibold text-navy">Canva</span>
+            <span class="px-2.5 py-1 rounded-lg bg-surface border border-slate-200 text-xs font-semibold text-navy">Adobe Lightroom</span>
+            <span class="px-2.5 py-1 rounded-lg bg-surface border border-slate-200 text-xs font-semibold text-navy">CapCut</span>
+          </div>
+        </div>
+
+        <!-- Skill 4 -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs hover:border-corporate/60 transition-colors flex flex-col justify-between">
+          <div>
+            <div class="w-11 h-11 rounded-xl bg-navy text-white flex items-center justify-center mb-4">
+              <i data-lucide="sparkles" class="w-5 h-5 text-gold"></i>
+            </div>
+            <h3 class="text-lg font-display font-bold text-navy">Soft Skills &amp; Bahasa</h3>
+            <p class="mt-1.5 text-xs text-slate-500 leading-relaxed mb-5">Kemampuan analitis, komunikasi, dan kolaborasi lintas tim.</p>
+          </div>
+          <div class="space-y-3 pt-4 border-t border-slate-100">
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 rounded-lg bg-surface border border-slate-200 text-xs font-semibold text-navy">Analisis Data</span>
+              <span class="px-2.5 py-1 rounded-lg bg-surface border border-slate-200 text-xs font-semibold text-navy">Administrasi</span>
+              <span class="px-2.5 py-1 rounded-lg bg-surface border border-slate-200 text-xs font-semibold text-navy">Manajemen Waktu</span>
+              <span class="px-2.5 py-1 rounded-lg bg-surface border border-slate-200 text-xs font-semibold text-navy">Problem Solving</span>
+              <span class="px-2.5 py-1 rounded-lg bg-surface border border-slate-200 text-xs font-semibold text-navy">Komunikasi</span>
+              <span class="px-2.5 py-1 rounded-lg bg-surface border border-slate-200 text-xs font-semibold text-navy">Kolaborasi</span>
+            </div>
+            <div class="pt-2 border-t border-slate-100 text-xs text-slate-600">
+              <strong class="text-navy">Bahasa:</strong> Indonesia (Native), Inggris (Beginner)
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       G. PENGHARGAAN, GALERI DESAIN & SERTIFIKASI
+  ========================================================================== -->
+  <section id="achievements" class="py-20 lg:py-24 bg-white border-b border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+
+      <!-- Header -->
+      <div>
+        <span class="text-xs font-bold uppercase tracking-widest text-corporate">Prestasi, Karya Visual &amp; Kredensial</span>
+        <h2 class="mt-2 text-3xl sm:text-4xl font-display font-extrabold text-navy tracking-tight">
+          Penghargaan, Galeri Desain &amp; Sertifikasi
+        </h2>
+        <div class="mt-3 w-16 h-1.5 bg-gold rounded-full"></div>
+      </div>
+
+      <!-- 1. Penghargaan Utama -->
+      <div class="rounded-3xl bg-gradient-to-br from-navy to-corporate p-6 sm:p-10 text-white shadow-xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-5 space-y-4">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold text-navy text-xs font-extrabold uppercase tracking-wider">
+              <i data-lucide="trophy" class="w-3.5 h-3.5"></i>
+              Penghargaan Utama
+            </span>
+            <h3 class="text-2xl sm:text-3xl font-display font-extrabold leading-tight">
+              Juara Utama 1 Lomba Desain Poster Digital
+            </h3>
+            <p class="text-sm text-blue-100 leading-relaxed">
+              Diselenggarakan oleh <strong class="text-white">Kaggle Officials / Jokigle Officials</strong> dengan tema <em>"Kobarkan Semangat Juang untuk Indonesia Gemilang"</em>.
+            </p>
+          </div>
+
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="group rounded-2xl overflow-hidden bg-white/10 border border-white/20 p-2 cursor-pointer" onclick="openLightboxFromEl(this)" data-title="Poster Juara Utama 1 — Indonesia Gemilang" data-category="Penghargaan" data-desc="Karya Juara Utama 1 Lomba Desain Poster Digital bertema Kobarkan Semangat Juang untuk Indonesia Gemilang.">
+              <div class="img-frame aspect-[3/4] rounded-xl">
+                <!-- GANTI DENGAN FOTO POSTER JUARA ([FOTO_POSTER_JUARA]: halaman 18 & 20 PDF) -->
+                <img
+                  src="assets/poster-1.jpg"
+                  alt="Poster Juara Utama 1"
+                  class="w-full h-full object-cover object-top"
+                  onerror="handleImgError(this, '[FOTO_POSTER_JUARA]', 'Poster Juara Utama 1 Indonesia Gemilang')"
+                />
+              </div>
+            </div>
+            <div class="group rounded-2xl overflow-hidden bg-white/10 border border-white/20 p-2 cursor-pointer flex flex-col justify-center" onclick="openLightboxFromEl(this)" data-title="Sertifikat Juara Utama 1 Lomba Desain Poster Digital" data-category="Sertifikat Penghargaan" data-desc="Sertifikat resmi Juara Utama 1 dari Jokigle Officials / The Eagle Officials.">
+              <div class="img-frame aspect-[4/3] rounded-xl">
+                <!-- GANTI DENGAN FOTO SERTIFIKAT JUARA ([FOTO_SERTIFIKAT_JUARA]: halaman 18 PDF) -->
+                <img
+                  src="assets/sertifikat-1.jpg"
+                  alt="Sertifikat Juara Utama 1"
+                  class="w-full h-full object-cover object-center"
+                  onerror="handleImgError(this, '[FOTO_SERTIFIKAT_JUARA]', 'Sertifikat Juara Utama 1 Lomba Desain Poster Digital')"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Galeri Karya Desain Grafis -->
+      <div>
+        <div class="flex items-center justify-between gap-4 mb-6">
+          <div>
+            <h3 class="text-xl sm:text-2xl font-display font-bold text-navy">Galeri Karya Desain Grafis</h3>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1">Klik poster untuk melihat tampilan penuh dalam mode Lightbox.</p>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-gold/20 text-navy text-xs font-bold">5 Karya Poster</span>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+          <div class="group bg-surface rounded-2xl border border-slate-200 overflow-hidden cursor-pointer hover:border-corporate transition-all" onclick="openLightboxFromEl(this)" data-title="Infografis Kesehatan Mental" data-category="Desain Grafis" data-desc="Poster edukasi kesehatan mental keluarga dan peran pola asuh.">
+            <div class="img-frame aspect-[3/4]">
+              <!-- GANTI DENGAN POSTER KESEHATAN MENTAL ([GALERI_DESAIN_POSTER]: halaman 20 PDF) -->
+              <img src="assets/poster-3.jpg" alt="Infografis Kesehatan Mental" class="w-full h-full object-cover object-top" onerror="handleImgError(this, '[GALERI_DESAIN_POSTER]', 'Infografis Kesehatan Mental')" />
+            </div>
+            <div class="p-3"><p class="text-xs font-bold text-navy truncate">Infografis Kesehatan Mental</p></div>
+          </div>
+
+          <div class="group bg-surface rounded-2xl border border-slate-200 overflow-hidden cursor-pointer hover:border-corporate transition-all" onclick="openLightboxFromEl(this)" data-title="Cerdas Keuangan Gen Z" data-category="Desain Grafis" data-desc="Infografis tantangan finansial Gen Z dan strategi pengelolaan keuangan.">
+            <div class="img-frame aspect-[3/4]">
+              <!-- GANTI DENGAN POSTER KEUANGAN GEN Z ([GALERI_DESAIN_POSTER]: halaman 20 PDF) -->
+              <img src="assets/poster-2.jpg" alt="Cerdas Keuangan Gen Z" class="w-full h-full object-cover object-top" onerror="handleImgError(this, '[GALERI_DESAIN_POSTER]', 'Cerdas Keuangan Gen Z')" />
+            </div>
+            <div class="p-3"><p class="text-xs font-bold text-navy truncate">Cerdas Keuangan Gen Z</p></div>
+          </div>
+
+          <div class="group bg-surface rounded-2xl border border-slate-200 overflow-hidden cursor-pointer hover:border-corporate transition-all" onclick="openLightboxFromEl(this)" data-title="Pelestarian Budaya Jawa (BUDIS)" data-category="Desain Grafis" data-desc="Poster pelestarian bahasa dan budaya Jawa di era digital.">
+            <div class="img-frame aspect-[3/4]">
+              <!-- GANTI DENGAN POSTER BUDIS ([GALERI_DESAIN_POSTER]: halaman 20 PDF) -->
+              <img src="assets/poster-6.jpg" alt="Pelestarian Budaya Jawa BUDIS" class="w-full h-full object-cover object-top" onerror="handleImgError(this, '[GALERI_DESAIN_POSTER]', 'Pelestarian Budaya Jawa BUDIS')" />
+            </div>
+            <div class="p-3"><p class="text-xs font-bold text-navy truncate">Pelestarian Budaya Jawa</p></div>
+          </div>
+
+          <div class="group bg-surface rounded-2xl border border-slate-200 overflow-hidden cursor-pointer hover:border-corporate transition-all" onclick="openLightboxFromEl(this)" data-title="Green Education" data-category="Desain Grafis" data-desc="Poster kampanye Green Education untuk keberlanjutan lingkungan.">
+            <div class="img-frame aspect-[3/4]">
+              <!-- GANTI DENGAN POSTER GREEN EDUCATION ([GALERI_DESAIN_POSTER]: halaman 20 PDF) -->
+              <img src="assets/poster-5.jpg" alt="Green Education" class="w-full h-full object-cover object-top" onerror="handleImgError(this, '[GALERI_DESAIN_POSTER]', 'Green Education')" />
+            </div>
+            <div class="p-3"><p class="text-xs font-bold text-navy truncate">Green Education</p></div>
+          </div>
+
+          <div class="group bg-surface rounded-2xl border border-slate-200 overflow-hidden cursor-pointer hover:border-corporate transition-all" onclick="openLightboxFromEl(this)" data-title="Kampanye Anti-Bullying" data-category="Desain Grafis" data-desc="Poster edukasi pencegahan perundungan dan gaya hidup sehat.">
+            <div class="img-frame aspect-[3/4]">
+              <!-- GANTI DENGAN POSTER ANTI-BULLYING ([GALERI_DESAIN_POSTER]: halaman 20 PDF) -->
+              <img src="assets/poster-7.jpg" alt="Poster Anti-Bullying" class="w-full h-full object-cover object-top" onerror="handleImgError(this, '[GALERI_DESAIN_POSTER]', 'Poster Anti-Bullying')" />
+            </div>
+            <div class="p-3"><p class="text-xs font-bold text-navy truncate">Anti-Bullying</p></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Sertifikasi Kompetensi & Pelatihan -->
+      <div>
+        <div class="flex items-center justify-between gap-4 mb-6">
+          <div>
+            <h3 class="text-xl sm:text-2xl font-display font-bold text-navy">Sertifikasi Kompetensi &amp; Pelatihan</h3>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1">Klik kartu sertifikat untuk melihat dokumen dalam ukuran penuh.</p>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-blue-50 text-corporate text-xs font-bold">9 Sertifikasi</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- Cert 1 -->
+          <div class="group bg-surface rounded-2xl border border-slate-200 overflow-hidden hover:border-corporate hover:shadow-md transition-all cursor-pointer flex flex-col" onclick="openLightboxFromEl(this)" data-title="Sertifikat Magang Komersial & Sistem Manajemen" data-category="Magang • Juli 2026" data-desc="PT Terminal Petikemas Surabaya">
+            <div class="img-frame aspect-[4/3] border-b border-slate-200">
+              <!-- GANTI DENGAN THUMBNAIL SERTIFIKAT ([GALERI_SERTIFIKAT]: halaman 21-22 PDF) -->
+              <img src="assets/sertifikat-2.jpg" alt="Sertifikat Magang Komersial PT TPS" class="w-full h-full object-cover" onerror="handleImgError(this, '[GALERI_SERTIFIKAT]', 'Magang Komersial & Sistem Manajemen – PT TPS')" />
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between">
+              <div>
+                <span class="text-[11px] font-bold text-corporate uppercase">Juli 2026</span>
+                <h4 class="text-sm font-display font-bold text-navy mt-1 leading-snug">Sertifikat Magang Komersial &amp; Sistem Manajemen</h4>
+                <p class="text-xs text-slate-500 mt-1">PT Terminal Petikemas Surabaya</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cert 2 -->
+          <div class="group bg-surface rounded-2xl border border-slate-200 overflow-hidden hover:border-corporate hover:shadow-md transition-all cursor-pointer flex flex-col" onclick="openLightboxFromEl(this)" data-title="Sertifikat Magang Departemen Operasi Terminal" data-category="Magang • Mei 2026" data-desc="PT Terminal Petikemas Surabaya">
+            <div class="img-frame aspect-[4/3] border-b border-slate-200">
+              <!-- GANTI DENGAN THUMBNAIL SERTIFIKAT ([GALERI_SERTIFIKAT]: halaman 21-22 PDF) -->
+              <img src="assets/sertifikat-3.jpg" alt="Sertifikat Magang Operasi Terminal PT TPS" class="w-full h-full object-cover" onerror="handleImgError(this, '[GALERI_SERTIFIKAT]', 'Magang Operasi Terminal – PT TPS')" />
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between">
+              <div>
+                <span class="text-[11px] font-bold text-corporate uppercase">Mei 2026</span>
+                <h4 class="text-sm font-display font-bold text-navy mt-1 leading-snug">Sertifikat Magang Departemen Operasi Terminal</h4>
+                <p class="text-xs text-slate-500 mt-1">PT Terminal Petikemas Surabaya</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cert 3 -->
+          <div class="group bg-surface rounded-2xl border border-slate-200 overflow-hidden hover:border-corporate hover:shadow-md transition-all cursor-pointer flex flex-col" onclick="openLightboxFromEl(this)" data-title="Sertifikat Pelatihan APAR" data-category="Pelatihan K3 • Februari 2026" data-desc="PT Terminal Petikemas Surabaya">
+            <div class="img-frame aspect-[4/3] border-b border-slate-200">
+              <!-- GANTI DENGAN THUMBNAIL SERTIFIKAT ([GALERI_SERTIFIKAT]: halaman 21-22 PDF) -->
+              <img src="assets/sertifikat-4.jpg" alt="Sertifikat Pelatihan APAR" class="w-full h-full object-cover" onerror="handleImgError(this, '[GALERI_SERTIFIKAT]', 'Pelatihan APAR – PT TPS')" />
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between">
+              <div>
+                <span class="text-[11px] font-bold text-corporate uppercase">Februari 2026</span>
+                <h4 class="text-sm font-display font-bold text-navy mt-1 leading-snug">Sertifikat Pelatihan APAR</h4>
+                <p class="text-xs text-slate-500 mt-1">PT Terminal Petikemas Surabaya</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cert 4 -->
+          <div class="group bg-surface rounded-2xl border border-slate-200 overflow-hidden hover:border-corporate hover:shadow-md transition-all cursor-pointer flex flex-col" onclick="openLightboxFromEl(this)" data-title="Understanding Supply Chain Logistics From the Shipping Line Perspective" data-category="Seminar • Mei 2026" data-desc="PT TPS x CMA CGM">
+            <div class="img-frame aspect-[4/3] border-b border-slate-200">
+              <!-- GANTI DENGAN THUMBNAIL SERTIFIKAT ([GALERI_SERTIFIKAT]: halaman 21-22 PDF) -->
+              <img src="assets/sertifikat-5.jpg" alt="Sertifikat CMA CGM" class="w-full h-full object-cover" onerror="handleImgError(this, '[GALERI_SERTIFIKAT]', 'Supply Chain Logistics – PT TPS x CMA CGM')" />
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between">
+              <div>
+                <span class="text-[11px] font-bold text-corporate uppercase">Mei 2026</span>
+                <h4 class="text-sm font-display font-bold text-navy mt-1 leading-snug">Understanding Supply Chain Logistics From the Shipping Line Perspective</h4>
+                <p class="text-xs text-slate-500 mt-1">PT TPS x CMA CGM</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cert 5 -->
+          <div class="group bg-surface rounded-2xl border border-slate-200 overflow-hidden hover:border-corporate hover:shadow-md transition-all cursor-pointer flex flex-col" onclick="openLightboxFromEl(this)" data-title="Sertifikat Kelulusan Machine Learning (Program Asah)" data-category="Studi Independen • Januari 2026" data-desc="Dicoding x Accenture">
+            <div class="img-frame aspect-[4/3] border-b border-slate-200">
+              <!-- GANTI DENGAN THUMBNAIL SERTIFIKAT ([GALERI_SERTIFIKAT]: halaman 21-22 PDF) -->
+              <img src="assets/sertifikat-6.jpg" alt="Sertifikat Program Asah Dicoding" class="w-full h-full object-cover" onerror="handleImgError(this, '[GALERI_SERTIFIKAT]', 'Kelulusan ML Program Asah – Dicoding x Accenture')" />
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between">
+              <div>
+                <span class="text-[11px] font-bold text-corporate uppercase">Januari 2026</span>
+                <h4 class="text-sm font-display font-bold text-navy mt-1 leading-snug">Sertifikat Kelulusan Machine Learning (Program Asah)</h4>
+                <p class="text-xs text-slate-500 mt-1">Dicoding x Accenture</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cert 6 -->
+          <div class="group bg-surface rounded-2xl border border-slate-200 overflow-hidden hover:border-corporate hover:shadow-md transition-all cursor-pointer flex flex-col" onclick="openLightboxFromEl(this)" data-title="Sertifikat Kompetensi Belajar Dasar Visualisasi Data" data-category="Kompetensi • Februari 2026" data-desc="Dicoding Indonesia">
+            <div class="img-frame aspect-[4/3] border-b border-slate-200">
+              <!-- GANTI DENGAN THUMBNAIL SERTIFIKAT ([GALERI_SERTIFIKAT]: halaman 21-22 PDF) -->
+              <img src="assets/sertifikat-visdat.jpg" alt="Sertifikat Visualisasi Data Dicoding" class="w-full h-full object-cover" onerror="handleImgError(this, '[GALERI_SERTIFIKAT]', 'Belajar Dasar Visualisasi Data – Dicoding')" />
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between">
+              <div>
+                <span class="text-[11px] font-bold text-corporate uppercase">Februari 2026</span>
+                <h4 class="text-sm font-display font-bold text-navy mt-1 leading-snug">Sertifikat Kompetensi Belajar Dasar Visualisasi Data</h4>
+                <p class="text-xs text-slate-500 mt-1">Dicoding Indonesia</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cert 7 -->
+          <div class="group bg-surface rounded-2xl border border-slate-200 overflow-hidden hover:border-corporate hover:shadow-md transition-all cursor-pointer flex flex-col" onclick="openLightboxFromEl(this)" data-title="Sertifikat Kompetensi Belajar Dasar Data Science" data-category="Kompetensi • Februari 2026" data-desc="Dicoding Indonesia">
+            <div class="img-frame aspect-[4/3] border-b border-slate-200">
+              <!-- GANTI DENGAN THUMBNAIL SERTIFIKAT ([GALERI_SERTIFIKAT]: halaman 21-22 PDF) -->
+              <img src="assets/sertifikat-datascience.jpg" alt="Sertifikat Dasar Data Science Dicoding" class="w-full h-full object-cover" onerror="handleImgError(this, '[GALERI_SERTIFIKAT]', 'Belajar Dasar Data Science – Dicoding')" />
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between">
+              <div>
+                <span class="text-[11px] font-bold text-corporate uppercase">Februari 2026</span>
+                <h4 class="text-sm font-display font-bold text-navy mt-1 leading-snug">Sertifikat Kompetensi Belajar Dasar Data Science</h4>
+                <p class="text-xs text-slate-500 mt-1">Dicoding Indonesia</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cert 8 -->
+          <div class="group bg-surface rounded-2xl border border-slate-200 overflow-hidden hover:border-corporate hover:shadow-md transition-all cursor-pointer flex flex-col" onclick="openLightboxFromEl(this)" data-title="Machine Learning Basic untuk Pemula Menggunakan Python" data-category="Pelatihan • September 2025" data-desc="HaloGeo Academy">
+            <div class="img-frame aspect-[4/3] border-b border-slate-200">
+              <!-- GANTI DENGAN THUMBNAIL SERTIFIKAT ([GALERI_SERTIFIKAT]: halaman 21-22 PDF) -->
+              <img src="assets/sertifikat-7.jpg" alt="Sertifikat HaloGeo Academy" class="w-full h-full object-cover" onerror="handleImgError(this, '[GALERI_SERTIFIKAT]', 'ML Basic Python – HaloGeo Academy')" />
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between">
+              <div>
+                <span class="text-[11px] font-bold text-corporate uppercase">September 2025</span>
+                <h4 class="text-sm font-display font-bold text-navy mt-1 leading-snug">Pelatihan Machine Learning Basic untuk Pemula Menggunakan Python</h4>
+                <p class="text-xs text-slate-500 mt-1">HaloGeo Academy</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cert 9 -->
+          <div class="group bg-surface rounded-2xl border border-slate-200 overflow-hidden hover:border-corporate hover:shadow-md transition-all cursor-pointer flex flex-col" onclick="openLightboxFromEl(this)" data-title="Sertifikat Kepanitiaan & Volunteer" data-category="Organisasi & Volunteer" data-desc="HIMAPSTIKA UNESA, UKKI Mengajar, Generasi Abdi Surabaya Mengajar">
+            <div class="img-frame aspect-[4/3] border-b border-slate-200">
+              <!-- GANTI DENGAN THUMBNAIL SERTIFIKAT ([GALERI_SERTIFIKAT]: halaman 21-22 PDF) -->
+              <img src="assets/sertifikat-8.jpg" alt="Sertifikat Kepanitiaan dan Volunteer" class="w-full h-full object-cover" onerror="handleImgError(this, '[GALERI_SERTIFIKAT]', 'Kepanitiaan & Volunteer (HIMAPSTIKA, UKKI, GAS)')" />
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between">
+              <div>
+                <span class="text-[11px] font-bold text-corporate uppercase">2023 – 2025</span>
+                <h4 class="text-sm font-display font-bold text-navy mt-1 leading-snug">Sertifikat Kepanitiaan &amp; Volunteer</h4>
+                <p class="text-xs text-slate-500 mt-1">HIMAPSTIKA UNESA, UKKI Mengajar, Generasi Abdi Surabaya Mengajar</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       H. KONTAK & FOOTER ("I AM READY TO CONTRIBUTE")
+  ========================================================================== -->
+  <section id="contact" class="py-20 lg:py-24 bg-navy text-white relative overflow-hidden">
+    <div class="absolute -right-24 -top-24 w-96 h-96 bg-corporate/30 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -left-24 -bottom-24 w-80 h-80 bg-gold/10 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mx-auto text-center space-y-4 mb-12">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-gold/15 border border-gold/40 text-gold text-xs font-bold uppercase tracking-widest">Kontak &amp; Kolaborasi</span>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-display font-extrabold tracking-tight">
+          I Am Ready To Contribute
+        </h2>
+        <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+          Tertarik untuk berkolaborasi atau berdiskusi mengenai analisis data dan peluang karier? Silakan hubungi saya melalui kontak di bawah ini.
+        </p>
+      </div>
+
+      <!-- Contact Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 max-w-4xl mx-auto">
+        <!-- Email -->
+        <div class="p-6 rounded-2xl bg-white/5 border border-white/10 hover:border-gold/60 transition-all flex flex-col justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-xl bg-gold text-navy flex items-center justify-center shrink-0">
+              <i data-lucide="mail" class="w-5 h-5"></i>
+            </div>
+            <div class="min-w-0">
+              <p class="text-xs text-slate-400 font-medium">Email</p>
+              <a href="mailto:nurazizah22340@gmail.com" class="text-sm font-bold text-white hover:text-gold truncate block">nurazizah22340@gmail.com</a>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <a href="mailto:nurazizah22340@gmail.com" class="flex-1 text-center py-2 rounded-lg bg-gold hover:bg-goldDark text-navy text-xs font-bold transition-colors">Kirim Email</a>
+            <button id="copy-email-btn" type="button" class="px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition-colors" title="Salin Email">Salin</button>
+          </div>
+        </div>
+
+        <!-- WhatsApp -->
+        <div class="p-6 rounded-2xl bg-white/5 border border-white/10 hover:border-gold/60 transition-all flex flex-col justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-xl bg-gold text-navy flex items-center justify-center shrink-0">
+              <i data-lucide="phone" class="w-5 h-5"></i>
+            </div>
+            <div class="min-w-0">
+              <p class="text-xs text-slate-400 font-medium">WhatsApp / Telepon</p>
+              <a href="https://wa.me/6282331433101" target="_blank" rel="noopener noreferrer" class="text-sm font-bold text-white hover:text-gold block">082331433101</a>
+            </div>
+          </div>
+          <a href="https://wa.me/6282331433101" target="_blank" rel="noopener noreferrer" class="w-full text-center py-2 rounded-lg bg-gold hover:bg-goldDark text-navy text-xs font-bold transition-colors">
+            Chat via WhatsApp
+          </a>
+        </div>
+
+        <!-- LinkedIn -->
+        <div class="p-6 rounded-2xl bg-white/5 border border-white/10 hover:border-gold/60 transition-all flex flex-col justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-xl bg-[#0A66C2] text-white flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            </div>
+            <div class="min-w-0">
+              <p class="text-xs text-slate-400 font-medium">LinkedIn</p>
+              <!-- GANTI TAUTAN LINKEDIN DI BAWAH INI JIKA PERLU -->
+              <a href="https://www.linkedin.com/in/nur-azizah-65062537b/" target="_blank" rel="noopener noreferrer" class="text-sm font-bold text-white hover:text-gold truncate block">linkedin.com/in/nur-azizah</a>
+            </div>
+          </div>
+          <a href="https://www.linkedin.com/in/nur-azizah-65062537b/" target="_blank" rel="noopener noreferrer" class="w-full text-center py-2 rounded-lg bg-gold hover:bg-goldDark text-navy text-xs font-bold transition-colors inline-flex items-center justify-center gap-1.5">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            <span>Kunjungi Profil</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="mt-16 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+        <p>© 2026 Nur Azizah. All Rights Reserved.</p>
+        <div class="flex items-center gap-4">
+          <a href="https://www.linkedin.com/in/nur-azizah-65062537b/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-slate-300 hover:text-gold font-semibold transition-colors" aria-label="LinkedIn Nur Azizah">
+            <svg class="w-4 h-4 fill-current text-[#0A66C2] bg-white rounded-xs p-0.5" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            <span>LinkedIn</span>
+          </a>
+          <a href="#home" class="inline-flex items-center gap-1.5 text-slate-300 hover:text-gold font-semibold transition-colors">
+            <span>Kembali ke Atas</span>
+            <i data-lucide="arrow-up" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       MODAL 1: DETAIL PROYEK
+  ========================================================================== -->
+  <div id="project-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy/80 backdrop-blur-xs" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto custom-scroll shadow-2xl border border-slate-200" onclick="event.stopPropagation()">
+      <div class="sticky top-0 z-10 bg-white/95 backdrop-blur-md px-6 py-4 border-b border-slate-200 flex items-center justify-between gap-4">
+        <div>
+          <span id="pm-cat" class="inline-block px-2.5 py-0.5 rounded-md bg-blue-50 text-corporate text-[11px] font-bold uppercase"></span>
+          <h3 id="pm-title" class="text-lg sm:text-xl font-display font-extrabold text-navy mt-1"></h3>
+        </div>
+        <button id="close-project-modal" type="button" class="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-navy transition-colors" aria-label="Tutup">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-6 space-y-5">
+        <div class="rounded-xl overflow-hidden border border-slate-200 bg-surface">
+          <div id="pm-img-wrap" class="aspect-[16/10] w-full flex items-center justify-center bg-slate-100 overflow-hidden"></div>
+        </div>
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-corporate mb-1.5">Deskripsi &amp; Hasil Proyek</h4>
+          <p id="pm-desc" class="text-sm text-slate-600 leading-relaxed"></p>
+        </div>
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-corporate mb-2">Tools &amp; Teknologi</h4>
+          <div id="pm-tools" class="flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 2: LIGHTBOX FOTO FULLSCREEN
+  ========================================================================== -->
+  <div id="lightbox-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy/90 backdrop-blur-md" role="dialog" aria-modal="true">
+    <div class="relative max-w-4xl w-full bg-white rounded-2xl overflow-hidden shadow-2xl border border-slate-200" onclick="event.stopPropagation()">
+      <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between gap-4">
+        <span id="lb-cat" class="px-2.5 py-1 rounded-md bg-gold/20 text-navy text-xs font-bold"></span>
+        <button id="close-lightbox" type="button" class="p-2 rounded-lg bg-slate-100 hover:bg-red-100 text-navy transition-colors" aria-label="Tutup Lightbox">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="lb-stage" class="bg-slate-100 min-h-[260px] max-h-[65vh] flex items-center justify-center p-4 overflow-hidden"></div>
+      <div class="p-5 bg-white border-t border-slate-200">
+        <h3 id="lb-title" class="text-base sm:text-lg font-display font-bold text-navy"></h3>
+        <p id="lb-desc" class="mt-1 text-sm text-slate-600"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-6 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300 bg-navy text-white px-4 py-3 rounded-xl shadow-xl flex items-center gap-2.5 text-xs sm:text-sm font-medium border border-gold/40">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-gold"></i>
+    <span id="toast-msg">Berhasil!</span>
+  </div>
+
+  <!-- =========================================================================
+       JAVASCRIPT INTERAKTIVITAS
+  ========================================================================== -->
+  <script>
+    // Data Detail untuk Modal Proyek
+    const PROJECTS_DATA = [
+      {
+        title: 'Analisis Pertumbuhan Ekonomi Jawa Timur & Throughput Petikemas Internasional (PT TPS)',
+        category: 'Projek Magang • Data Analytics',
+        tools: ['Microsoft Excel', 'Time Series Analysis', 'Visualisasi Data'],
+        image: 'assets/proyek-tps-chart.jpg',
+        placeholder: '[PROYEK_TPS_CHART]',
+        desc: 'Menganalisis tren pertumbuhan ekonomi Jawa Timur dan kinerja throughput export-import petikemas PT Terminal Petikemas Surabaya periode 2021–2025, mengidentifikasi pola tren, fluktuasi periode pandemi, serta keterlambatan (time-lag) dampak ekonomi terhadap aktivitas logistik.'
+      },
+      {
+        title: 'Segmentasi Pelanggan Ritel Berbasis RFM & Algoritma K-Means Clustering',
+        category: 'Studi Independen • Machine Learning',
+        tools: ['Python', 'Scikit-Learn', 'K-Means', 'RFM Analysis'],
+        image: 'assets/proyek-rfm.jpg',
+        placeholder: '[PROYEK_RFM_CHART]',
+        desc: 'Melakukan segmentasi pada data pelanggan global (4.338) dan lokal UK (3.920) menggunakan metode RFM (Recency, Frequency, Monetary) dan algoritma K-Means menjadi 3 klaster utama (Loyalty, At Risk, Need Attention) lengkap dengan Confusion Matrix, Silhouette Score, dan Guide Book strategi marketing terpersonalisasi.'
+      },
+      {
+        title: 'Analisis Sentimen Ulasan Aplikasi Shopee Menggunakan SVM',
+        category: 'Studi Independen • Machine Learning',
+        tools: ['Python', 'Web Scraping', 'Support Vector Machine (SVM)', 'NLP'],
+        image: 'assets/proyek-shopee.jpg',
+        placeholder: '[PROYEK_SHOPEE_CODE]',
+        desc: 'Melakukan scraping mandiri sebanyak 5.000 data ulasan aplikasi Shopee, ekstraksi fitur teks, pelabelan sentimen, dan pelatihan model Support Vector Machine (SVM) hingga mencapai akurasi testing set sebesar 85%.'
+      },
+      {
+        title: 'Sistem Kasir Cafe Gen Z (Aplikasi Berbasis Terminal)',
+        category: 'Proyek Akademik • Komputasi & Pemrograman',
+        tools: ['Python', 'Linked List', 'Linear Search', 'Selection Sort', 'JSON'],
+        image: 'assets/proyek-kasir.jpg',
+        placeholder: '[PROYEK_KASIR_DOC]',
+        desc: 'Membangun aplikasi kasir berbasis Python menggunakan struktur data Linked List untuk keranjang dinamis, Linear Search untuk pencarian menu, Selection Sort untuk pengurutan harga/nama, autentikasi admin, serta penyimpanan arsip otomatis dalam format JSON dan struk .txt.'
+      },
+      {
+        title: 'Estimasi Luas Taman Makam Pahlawan 10 November dengan Metode Trapesium Komposit',
+        category: 'Proyek Akademik • Metode Numerik',
+        tools: ['Integrasi Numerik', 'Metode Trapesium Komposit', 'Bhumi ATR/BPN', 'Google Earth'],
+        image: 'assets/proyek-tmp.jpg',
+        placeholder: '[PROYEK_NUMERIK_POSTER]',
+        desc: 'Menghitung estimasi luas wilayah tidak beraturan berdasarkan titik koordinat lapangan Google Earth menggunakan metode trapesium komposit dan melakukan analisis galat (error analysis sebesar 2,4% – 6,16%) dibandingkan data resmi Bhumi ATR/BPN.'
+      },
+      {
+        title: 'Penerapan K-Nearest Neighbors (KNN) dalam Menilai Potensi Drop Out Mahasiswa',
+        category: 'Proyek Akademik • Machine Learning',
+        tools: ['Python', 'Google Colab', 'K-Nearest Neighbors (KNN)', 'UCI ML Repository'],
+        image: 'assets/proyek-knn.jpg',
+        placeholder: '[PROYEK_KNN_COLAB]',
+        desc: 'Mengolah dataset UCI ML Repository (4.424 baris × 37 kolom) untuk memprediksi status kelulusan mahasiswa (Graduate, Dropout, Enrolled) menggunakan algoritma KNN dengan validasi silang K=1 hingga 40 serta evaluasi akurasi, presisi, recall, F1-Score, dan Confusion Matrix.'
+      },
+      {
+        title: 'GUI Lomba Rumah Perkalian (Game Edukasi Interaktif)',
+        category: 'Proyek Akademik • Komputasi & Pemrograman',
+        tools: ['Python', 'Tkinter', 'Pygame', 'GUI Design'],
+        image: 'assets/proyek-gui.jpg',
+        placeholder: '[PROYEK_GUI_GAME]',
+        desc: 'Merancang aplikasi antarmuka grafis (GUI) permainan papan perkalian 2 pemain yang ramah anak dengan fitur timer otomatis 20 detik per giliran, papan matriks angka, sistem skor otomatis, dan umpan balik langsung.'
+      }
+    ];
+
+    // Fallback rapi jika file foto lokal belum dimasukkan
+    function handleImgError(imgEl, codeTag, descText) {
+      imgEl.style.display = 'none';
+      const parent = imgEl.parentElement;
+      if (!parent || parent.querySelector('.placeholder-box')) return;
+      const box = document.createElement('div');
+      box.className = 'placeholder-box w-full h-full flex flex-col items-center justify-center text-center p-4 bg-slate-100 border border-dashed border-slate-300';
+      box.innerHTML = `
+        <span class="px-2.5 py-1 rounded-md bg-navy text-gold text-[10px] font-mono font-bold mb-2">${codeTag}</span>
+        <p class="text-xs font-semibold text-navy leading-snug max-w-[220px]">${descText}</p>
+        <p class="text-[10px] text-slate-400 mt-1 font-mono">${imgEl.getAttribute('src')}</p>
+      `;
+      parent.appendChild(box);
+    }
+
+    // Modal Detail Proyek
+    function openProjectModal(index) {
+      const p = PROJECTS_DATA[index];
+      if (!p) return;
+      document.getElementById('pm-cat').textContent = p.category;
+      document.getElementById('pm-title').textContent = p.title;
+      document.getElementById('pm-desc').textContent = p.desc;
+      document.getElementById('pm-tools').innerHTML = p.tools
+        .map(t => `<span class="px-3 py-1 rounded-lg bg-surface border border-slate-200 text-xs font-semibold text-navy">${t}</span>`)
+        .join('');
+
+      const imgWrap = document.getElementById('pm-img-wrap');
+      imgWrap.innerHTML = `
+        <img src="${p.image}" alt="${p.title}" class="w-full h-full object-contain"
+          onerror="handleImgError(this, '${p.placeholder}', '${p.title.replace(/'/g, "\\'")}')" />
+      `;
+
+      document.getElementById('project-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeProjectModal() {
+      document.getElementById('project-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    // Lightbox Modal
+    function openLightboxFromEl(el) {
+      const img = el.querySelector('img');
+      const src = img ? img.getAttribute('src') : '';
+      const alt = img ? img.getAttribute('alt') : '';
+      const title = el.dataset.title || alt || 'Dokumentasi';
+      const cat = el.dataset.category || 'Galeri';
+      const desc = el.dataset.desc || '';
+
+      document.getElementById('lb-cat').textContent = cat;
+      document.getElementById('lb-title').textContent = title;
+      document.getElementById('lb-desc').textContent = desc;
+
+      const stage = document.getElementById('lb-stage');
+      stage.innerHTML = `
+        <img src="${src}" alt="${alt}" class="max-h-[60vh] w-auto rounded-lg object-contain shadow-md"
+          onerror="handleImgError(this, 'PREVIEW FOTO', '${title.replace(/'/g, "\\'")}')" />
+      `;
+
+      document.getElementById('lightbox-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      setTimeout(() => toast.classList.add('translate-y-20', 'opacity-0'), 2600);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+
+      // Theme Toggle (Mode Gelap / Terang)
+      const themeToggleBtn = document.getElementById('theme-toggle');
+      if (themeToggleBtn) {
+        themeToggleBtn.addEventListener('click', () => {
+          const isDark = document.documentElement.classList.toggle('dark');
+          try {
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+          } catch (e) {}
+          showToast(isDark ? 'Mode Gelap diaktifkan' : 'Mode Terang diaktifkan');
+        });
+      }
+
+      // Mobile Menu Toggle
+      const mobileMenu = document.getElementById('mobile-menu');
+      document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+      document.querySelectorAll('.mobile-link').forEach(link => {
+        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
+
+      // Filter Pengalaman (Tab)
+      document.querySelectorAll('.exp-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.exp-tab-btn').forEach(b => b.classList.remove('tab-btn-active'));
+          btn.classList.add('tab-btn-active');
+          const filter = btn.dataset.expFilter;
+          document.querySelectorAll('.exp-card').forEach(card => {
+            if (filter === 'all' || card.dataset.expCat === filter) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      // Filter Proyek
+      document.querySelectorAll('.proj-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.proj-filter-btn').forEach(b => b.classList.remove('filter-btn-active'));
+          btn.classList.add('filter-btn-active');
+          const filter = btn.dataset.projFilter;
+          document.querySelectorAll('.proj-card').forEach(card => {
+            if (filter === 'all' || card.dataset.projCat === filter) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      // Copy Email
+      document.getElementById('copy-email-btn').addEventListener('click', () => {
+        const email = 'nurazizah22340@gmail.com';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(email);
+        }
+        showToast('Email nurazizah22340@gmail.com berhasil disalin!');
+      });
+
+      // Close Modals
+      document.getElementById('close-project-modal').addEventListener('click', closeProjectModal);
+      document.getElementById('project-modal').addEventListener('click', closeProjectModal);
+      document.getElementById('close-lightbox').addEventListener('click', closeLightbox);
+      document.getElementById('lightbox-modal').addEventListener('click', closeLightbox);
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeProjectModal();
+          closeLightbox();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
